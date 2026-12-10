@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "tennis", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/tennis", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
