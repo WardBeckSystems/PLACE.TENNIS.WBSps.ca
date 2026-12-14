@@ -16,9 +16,9 @@
  * Why a separate file: each place is its own module repo. Used by: src/app.ts (TennisView).
  */
 
-import { PlaceView } from '../../src/modules/venue/view';
-import type { Draw, V3 } from '../../src/modules/venue/set';
-import { sport, rect, line, listener, boxStands, type Size } from '../../src/modules/venue/sport';
+import { PlaceView } from '../../../../src/modules/venue/view';
+import type { Draw, V3 } from '../../../../src/modules/venue/set';
+import { sport, rect, line, listener, boxStands, type Size } from '../../../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre and real metres. */
 const S: Size = { A: 9, B: 13, ZC: 14, real: [15, 22] };
