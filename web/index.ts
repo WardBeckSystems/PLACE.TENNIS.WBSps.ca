@@ -32,11 +32,11 @@ const HOME: [number, number][] = [
 
 /** The TENNIS place. Why: the venue kit draws and pans from it. */
 export const TENNIS = sport(SIZE, {
-  key: 'tennis', name: 'TENNIS', camY: 13, z0: 12, hmax: 3, r: 0.42,
+  key: 'tennis', name: 'TENNIS', cameraHeight: 13, cameraDepth: 12, hmax: 3, radius: 0.42,
   fit: [[-SIZE.A * 1.35, 0, SIZE.ZC], [SIZE.A * 1.35, 0, SIZE.ZC], [0, 4, SIZE.ZC + SIZE.B * 1.3], [0, 0, SIZE.ZC - SIZE.B * 1.15]],
   home: (positionIndex) => HOME[positionIndex % 16],
   drawFloor: (draw: Draw) => {
-    const { poly: polygon, c: colours } = draw;
+    const { polygon: polygon, colours: colours } = draw;
     // The stands, the surround, the court.
     boxStands(draw, SIZE, 1.08, 1.38, 5, 0.7);
     polygon(rect(0, SIZE.ZC, 2 * SIZE.A * 1.04, 2 * SIZE.B * 1.04), colours.edge);
