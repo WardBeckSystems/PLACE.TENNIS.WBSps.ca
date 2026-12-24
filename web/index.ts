@@ -18,12 +18,12 @@
 
 import { PlaceView } from '../../../../src/modules/venue/view';
 import type { Draw, V3 } from '../../../../src/modules/venue/set';
-import { sport, rect, line, listener, boxStands, type Size } from '../../../../src/modules/venue/sport';
+import { sport, rectangle, line, listener, boxStands, type Size } from '../../../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre and real metres. */
-const SIZE: Size = { A: 9, B: 13, ZC: 14, real: [15, 22] };
+const SIZE: Size = { halfAcross: 9, halfAhead: 13, centreAhead: 14, real: [15, 22] };
 /** The scale: real metres → drawing metres (15 m across = 9). */
-const SCALE = SIZE.A / 15;
+const SCALE = SIZE.halfAcross / 15;
 /** The home positions, in pan coordinates. */
 const HOME: [number, number][] = [
   [0, 0.62], [0, -0.62], [-0.55, 0], [0.55, 0.62], [-0.55, 0.62], [0.55, -0.62], [-0.55, -0.62], [0.6, 0.3],
@@ -33,19 +33,19 @@ const HOME: [number, number][] = [
 /** The TENNIS place. Why: the venue kit draws and pans from it. */
 export const TENNIS = sport(SIZE, {
   key: 'tennis', name: 'TENNIS', cameraHeight: 13, cameraDepth: 12, hmax: 3, radius: 0.42,
-  fit: [[-SIZE.A * 1.35, 0, SIZE.ZC], [SIZE.A * 1.35, 0, SIZE.ZC], [0, 4, SIZE.ZC + SIZE.B * 1.3], [0, 0, SIZE.ZC - SIZE.B * 1.15]],
+  fit: [[-SIZE.halfAcross * 1.35, 0, SIZE.centreAhead], [SIZE.halfAcross * 1.35, 0, SIZE.centreAhead], [0, 4, SIZE.centreAhead + SIZE.halfAhead * 1.3], [0, 0, SIZE.centreAhead - SIZE.halfAhead * 1.15]],
   home: (positionIndex) => HOME[positionIndex % 16],
   drawFloor: (draw: Draw) => {
     const { polygon: polygon, colours: colours } = draw;
     // The stands, the surround, the court.
     boxStands(draw, SIZE, 1.08, 1.38, 5, 0.7);
-    polygon(rect(0, SIZE.ZC, 2 * SIZE.A * 1.04, 2 * SIZE.B * 1.04), colours.edge);
-    polygon(rect(0, SIZE.ZC, 2 * SIZE.A, 2 * SIZE.B), '#3d6b52');
-    const halfWidth = 5.485 * SCALE, singlesHalfWidth = 4.115 * SCALE, halfLength = 11.885 * SCALE, serviceLine = 6.4 * SCALE, centreDepth = SIZE.ZC;
-    polygon(rect(0, centreDepth, 2 * halfWidth, 2 * halfLength), '#2f5f8f');
+    polygon(rectangle(0, SIZE.centreAhead, 2 * SIZE.halfAcross * 1.04, 2 * SIZE.halfAhead * 1.04), colours.edge);
+    polygon(rectangle(0, SIZE.centreAhead, 2 * SIZE.halfAcross, 2 * SIZE.halfAhead), '#3d6b52');
+    const halfWidth = 5.485 * SCALE, singlesHalfWidth = 4.115 * SCALE, halfLength = 11.885 * SCALE, serviceLine = 6.4 * SCALE, centreDepth = SIZE.centreAhead;
+    polygon(rectangle(0, centreDepth, 2 * halfWidth, 2 * halfLength), '#2f5f8f');
     // The lines: the doubles and singles sidelines, the baselines, the service boxes, the centre marks.
     const white = 'rgba(255,255,255,0.9)';
-    line(draw, rect(0, centreDepth, 2 * halfWidth, 2 * halfLength), white, 1.4, true);
+    line(draw, rectangle(0, centreDepth, 2 * halfWidth, 2 * halfLength), white, 1.4, true);
     for (const sidelineAcross of [-singlesHalfWidth, singlesHalfWidth]) line(draw, [[sidelineAcross, 0, centreDepth - halfLength], [sidelineAcross, 0, centreDepth + halfLength]], white, 1.2);
     for (const serviceDepth of [-serviceLine, serviceLine]) line(draw, [[-singlesHalfWidth, 0, centreDepth + serviceDepth], [singlesHalfWidth, 0, centreDepth + serviceDepth]], white, 1.2);
     line(draw, [[0, 0, centreDepth - serviceLine], [0, 0, centreDepth + serviceLine]], white, 1.2);
@@ -58,7 +58,7 @@ export const TENNIS = sport(SIZE, {
     const umpireAcross = -(postAcross + 0.9);
     const chair: V3[] = [[umpireAcross - 0.3, 0, centreDepth], [umpireAcross + 0.3, 0, centreDepth], [umpireAcross + 0.3, 1.6, centreDepth], [umpireAcross - 0.3, 1.6, centreDepth]];
     polygon(chair, colours.board, colours.edge);
-    listener(draw, 0, centreDepth, SIZE.ZC + SIZE.B * 1.06);
+    listener(draw, 0, centreDepth, SIZE.centreAhead + SIZE.halfAhead * 1.06);
   },
 });
 
